@@ -1,84 +1,11 @@
-# Hi there, I'm WebEssentz! 👋
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/hero-dark.svg"><img src="assets/hero-light.svg" width="100%" alt="An agent cursor types: write my name in the sky. Then it types Onyerikam onto a contribution graph."></picture>
 
-<div align="center">
-  <img src="https://user-images.githubusercontent.com/your-image-url.gif" alt="Animated Banner" width="600" height="300"/>
-</div>
+<picture><source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/statement-m-dark.svg"><source media="(max-width: 600px)" srcset="assets/statement-m-light.svg"><source media="(prefers-color-scheme: dark)" srcset="assets/statement-dark.svg"><img src="assets/statement-light.svg" width="100%" alt="I build AI that does things. It designs screens, moves the mouse, and beats me at my own games."></picture>
 
-## About Me
-I'm a passionate developer with a keen interest in web development and open-source projects. I love to learn new technologies and contribute to the community.
+<picture><source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/palm-m-dark.svg"><source media="(max-width: 600px)" srcset="assets/palm-m-light.svg"><source media="(prefers-color-scheme: dark)" srcset="assets/palm-dark.svg"><img src="assets/palm-light.svg" width="100%" alt="Palm. Turn ideas into interfaces, instantly. Sketch a screen and Frond, its agent, designs it. Private for now."></picture>
 
-## Skills
-- **Languages**: JavaScript, TypeScript, Python, HTML, CSS
-- **Frameworks**: React, Node.js, Express
-- **Databases**: MongoDB, MySQL, PostgreSQL
-- **Tools**: Git, Docker, AWS
+<a href="https://webessentz.github.io/block-dreamer/"><picture><source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/block-dreamer-m-dark.svg"><source media="(max-width: 600px)" srcset="assets/block-dreamer-m-light.svg"><source media="(prefers-color-scheme: dark)" srcset="assets/block-dreamer-dark.svg"><img src="assets/block-dreamer-light.svg" width="100%" alt="block-dreamer dreams ahead, then beats me. It averages about 3,800 against my best of about 1,000. A 711 KB model, trained on 60 million games. Play against it."></picture></a>
 
-## Projects
-Here are some of the projects I've worked on:
-- [**Project Name 1**](https://github.com/WebEssentz/project1): A brief description of what this project does and the technologies used.
-- [**Project Name 2**](https://github.com/WebEssentz/project2): A brief description of what this project does and the technologies used.
-- [**Project Name 3**](https://github.com/WebEssentz/project3): A brief description of what this project does and the technologies used.
+<br><br>
 
-## Blog
-I occasionally write about tech and programming on my [blog](https://your-blog-url.com). Check out some of my latest posts:
-- [Post Title 1](https://your-blog-url.com/post1)
-- [Post Title 2](https://your-blog-url.com/post2)
-- [Post Title 3](https://your-blog-url.com/post3)
-
-## Get in Touch
-- **LinkedIn**: [Your LinkedIn Profile](https://linkedin.com/in/your-profile)
-- **Twitter**: [@YourTwitterHandle](https://twitter.com/your-handle)
-- **Email**: your-email@example.com
-
-## GitHub Stats
-<p align="center">
-  <img src="https://github-readme-stats.vercel.app/api?username=WebEssentz&show_icons=true&theme=radical" alt="WebEssentz's GitHub stats" />
-</p>
-
-## Top Languages
-<p align="center">
-  <img src="https://github-readme-stats.vercel.app/api/top-langs/?username=WebEssentz&layout=compact&theme=radical" alt="Top Languages" />
-</p>
-
-## Animated Card
-<p align="center">
-  <img src="https://readme-typing-svg.herokuapp.com?size=40&color=FF5733&lines=Full+Stack+Developer;Open+Source+Enthusiast;Tech+Blogger" alt="Typing SVG" />
-</p>
-
-## CSS Animations
-
-```html
-<style>
-@keyframes slideIn {
-  from {
-    transform: translateX(-100%);
-    opacity: 0;
-  }
-  to {
-    transform: translateX(0);
-    opacity: 1;
-  }
-}
-
-@keyframes fadeIn {
-  from {
-    opacity: 0;
-  }
-  to {
-    opacity: 1;
-  }
-}
-
-.animated-section {
-  animation: slideIn 2s ease-in-out;
-}
-
-.header {
-  animation: fadeIn 3s ease-in-out;
-}
-</style>
-
-<div class="animated-section">
-  <h1 class="header">Advanced CSS Animations</h1>
-  <p>Check out these cool animations!</p>
-</div>
+<a href="https://github.com/WebEssentz/Subzero"><picture><source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/subzero-m-dark.svg"><source media="(max-width: 600px)" srcset="assets/subzero-m-light.svg"><source media="(prefers-color-scheme: dark)" srcset="assets/subzero-dark.svg"><img src="assets/subzero-light.svg" width="100%" alt="Subzero: Taught itself Scrabble. Its best version averages 430 a game."></picture></a><a href="https://github.com/WebEssentz/GemOS"><picture><source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/gemos-m-dark.svg"><source media="(max-width: 600px)" srcset="assets/gemos-m-light.svg"><source media="(prefers-color-scheme: dark)" srcset="assets/gemos-dark.svg"><img src="assets/gemos-light.svg" width="100%" alt="GemOS: Tell it what you want done. It takes the mouse and does it."></picture></a><a href="https://github.com/WebEssentz/AutoClip"><picture><source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/autoclip-m-dark.svg"><source media="(max-width: 600px)" srcset="assets/autoclip-m-light.svg"><source media="(prefers-color-scheme: dark)" srcset="assets/autoclip-dark.svg"><img src="assets/autoclip-light.svg" width="100%" alt="AutoClip: One line of text in, a finished video out. Voiceover included."></picture></a><a href="https://github.com/WebEssentz/Davis-Chess-AI"><picture><source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/davis-m-dark.svg"><source media="(max-width: 600px)" srcset="assets/davis-m-light.svg"><source media="(prefers-color-scheme: dark)" srcset="assets/davis-dark.svg"><img src="assets/davis-light.svg" width="100%" alt="Davis: Chess AI that hunts for its mistakes, even when it wins."></picture></a>
