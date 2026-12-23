@@ -10,7 +10,7 @@ const font = w => {
 const F = { 400: font(400), 500: font(500), 600: font(600) };
 const OUT = path.join(__dirname, '..', 'assets');
 
-// Below the hero the page is neutral (GitHub's own greys). Blue only marks what the AI touches.
+// Light is neutral below the hero; dark uses the hero's night blues, never grey. Bright blue only marks what the AI touches.
 const THEMES = {
   light: {
     fg: '#0b1a29', mut: '#51606f', hot: '#1590ea', on: '#ffffff', cell: '#e9eef3', line: '#d5dde5', dot: '#d9e0e7', surf: '#f6f8fa', scr: '#ffffff', bars: '#d3e9fb', flash: '#9bd6ff', sel: .2, tile: '#dfe7ee', lt: '#eef2f6', dk: '#c9dcec', pbl: '#0b1a29',
@@ -18,9 +18,9 @@ const THEMES = {
     cur: '#0b1a29', curline: '#ffffff', tag: '#1590ea', tagtx: '#ffffff', s0: '#1590ea', s1: '#7ccaff',
   },
   dark: {
-    fg: '#f0f6fc', mut: '#a5b0bc', hot: '#4db2ff', on: '#04182d', cell: '#1f262f', line: '#30363d', dot: '#2b323b', surf: '#151b23', scr: '#1f262f', bars: '#33506b', flash: '#ffffff', sel: .38, tile: '#2a323d', lt: '#3a4654', dk: '#232c37', pbl: '#c3ced9',
+    fg: '#f4f9ff', mut: '#a8c4e6', hot: '#56b9ff', on: '#04182d', cell: '#143161', line: '#20467f', dot: '#1f4582', surf: '#0b2049', scr: '#12305f', bars: '#2c62ad', flash: '#ffffff', sel: .38, tile: '#1a3f7a', lt: '#b4d6f5', dk: '#4a8bd0', pbl: '#0b1a29',
     sky: ['#0a2f8c', '#1569dc', '#6cc6ff'], grid: .15, cloud: '#d2ecff', far: .3, near: .8, bar: '#0b2a5c', barline: '#67c6ff', stars: 1,
-    cur: '#ffffff', curline: '#0d1117', tag: '#4db2ff', tagtx: '#04182d', s0: '#1c7fe0', s1: '#6cc6ff',
+    cur: '#ffffff', curline: '#0d1117', tag: '#56b9ff', tagtx: '#04182d', s0: '#1c7fe0', s1: '#6cc6ff',
   },
 };
 
@@ -130,7 +130,7 @@ function statement(name, W, size, lines, sub, subSize, top) {
   const base = i => top + size * .8 + i * lh, w = F[600].getAdvanceWidth(lines[last], size, o);
   if (Math.max(...lines.map(l => F[600].getAdvanceWidth(l, size, o))) > W - 8) throw Error('statement too wide');
   for (const l of sub) if (F[400].getAdvanceWidth(l, subSize) > W - 4) throw Error('sub too wide: ' + l);
-  const y0 = base(last) - size * .84, y1 = base(last) + size * .24, x1 = w + 6, subY = y1 + subSize * 1.7, H = Math.ceil(subY + (sub.length - 1) * subSize * 1.45 + 24);
+  const y0 = base(last) - size * .84, y1 = base(last) + size * .24, x1 = w + 6, subY = y1 + subSize * 2.2, H = Math.ceil(subY + (sub.length - 1) * subSize * 1.45 + 10);
   const rest = [Math.min(x1 - 2, W - 24), y1 - size * .2], away = [Math.min(W - 40, x1 + 60), top + 8];
   tl.path('hc', [[0, ...away], [.4, ...away], [1.2, 2, y0 + size * .5], [1.45, 2, y0 + size * .5], [2.5, ...rest], [7.9, ...rest], [T, ...away]]); pressAt(tl, 'hp', [1.35], T);
   tl.add('hs', [[0, 'transform:scaleX(0);opacity:1'], [1.45, 'transform:scaleX(0);opacity:1;animation-timing-function:cubic-bezier(.5,0,.2,1)'], [2.5, 'transform:none;opacity:1'], [7.9, 'transform:none;opacity:1'], [8.2, 'transform:none;opacity:0'], [T, 'transform:none;opacity:0']]);
@@ -138,12 +138,12 @@ function statement(name, W, size, lines, sub, subSize, top) {
     + lines.map((l, i) => text(l, 0, base(i), size, { w: 600, track: -.05 })).join('')
     + sub.map((l, i) => text(l, 1, subY + i * subSize * 1.45, subSize, { cls: 'mut', track: -.01 })).join('') + cursor('hc', n(rest[0]), n(rest[1]), '', 'hp'));
 }
-statement('statement', 846, 112, ['I build AI that', 'does things.'], ['It designs screens, moves the mouse, and beats me at my own games.'], 26, 84);
-statement('statement-m', 412, 66, ['I build AI', 'that does', 'things.'], ['It designs screens, moves the', 'mouse, and beats me at my', 'own games.'], 27, 44);
+statement('statement', 846, 112, ['I build AI that', 'does things.'], ['It designs screens, moves the mouse, and beats me at my own games.'], 26, 112);
+statement('statement-m', 412, 66, ['I build AI', 'that does', 'things.'], ['It designs screens, moves the', 'mouse, and beats me at my', 'own games.'], 27, 78);
 
 /* ---------- Palm: a sketch goes in, Frond designs the screen ---------- */
 {
-  const W = 846, H = 740, T = 13, END = 11.8, tl = timeline(T), A = [128, 78], B = [424, 78], fw = 184, fh = 304;
+  const W = 846, H = 774, T = 13, END = 11.8, tl = timeline(T), A = [128, 78], B = [424, 78], fw = 184, fh = 304;
   const at = (dx, dy) => [B[0] + dx, B[1] + dy];
   tl.path('fc', [[0, 366, 372], [.5, 366, 372], [1.1, A[0] - 10, A[1] - 10], [1.35, A[0] - 10, A[1] - 10], [2.3, A[0] + fw + 10, A[1] + fh + 10], [2.7, A[0] + fw + 10, A[1] + fh + 10],
     [3.3, B[0], B[1]], [3.45, B[0], B[1]], [4.2, B[0] + fw, B[1] + fh], [4.4, B[0] + fw, B[1] + fh], [4.9, ...at(120, 66)], [5.2, ...at(120, 66)], [5.7, ...at(78, 112)], [6, ...at(78, 112)], [6.5, ...at(140, 196)], [6.8, ...at(140, 196)], [7.3, ...at(112, 268)], [7.6, ...at(112, 268)], [8.4, ...at(-105, 246)], [END, ...at(-105, 246)], [T, 366, 372]]);
@@ -170,13 +170,13 @@ statement('statement-m', 412, 66, ['I build AI', 'that does', 'things.'], ['It d
   const badge = (a, b) => `<rect class="surf" x="${a}" y="${b}" width="170" height="40" rx="20"/><rect class="ln" x="${a}" y="${b}" width="170" height="40" rx="20" stroke-width="1.500"/><rect class="fg" x="${a + 17}" y="${b + 18}" width="15" height="12" rx="3"/><path d="M${a + 20.5} ${b + 18}v-3.500a4 4 0 0 1 8 0v3.500" fill="none" class="lf" stroke-width="2.200"/>${text('Private repo', a + 41, b + 27, 20, { w: 600 })}`;
   const shot = (y0, w, h, box, c) => `<rect class="surf" x=".5" y="${y0}.5" width="${w - 1}" height="${h - 1}" rx="14"/><rect x=".5" y="${y0}.5" width="${w - 1}" height="${h - 1}" rx="14" fill="url(#dt)"/><rect class="ln" x=".5" y="${y0}.5" width="${w - 1}" height="${h - 1}" rx="14"/><svg y="${y0}" width="${w}" height="${h}" viewBox="${box}">${canvas(c)}</svg>`;
   const mark = (a, b, z) => `<svg x="${a}" y="${b}" width="${z}" height="${z}" viewBox="0 0 48 48">${petals}</svg>`;
-  svg('palm', W, H, label, css, c => defs(c) + mark(0, 107, 42) + text('Palm', 56, 146, 56, { w: 600, track: -.045 }) + badge(200, 109) + text('Turn ideas into interfaces, instantly.', 1, 188, 26, { cls: 'mut', track: -.01 }) + shot(222, W, 515, '0 0 736 448', c));
-  svg('palm-m', 412, 538, label, css, c => defs(c) + mark(0, 59, 42) + text('Palm', 55, 98, 54, { w: 600, track: -.045 }) + text('Turn ideas into interfaces,', 1, 143, 27, { cls: 'mut', track: -.01 }) + badge(194, 60) + text('instantly.', 1, 181, 27, { cls: 'mut', track: -.01 }) + shot(208, 412, 328, '102 26 532 424', c));
+  svg('palm', W, H, label, css, c => defs(c) + mark(0, 121, 42) + text('Palm', 56, 160, 56, { w: 600, track: -.045 }) + badge(200, 123) + text('Turn ideas into interfaces, instantly.', 1, 212, 26, { cls: 'mut', track: -.01 }) + shot(256, W, 515, '0 0 736 448', c));
+  svg('palm-m', 412, 582, label, css, c => defs(c) + mark(0, 85, 42) + text('Palm', 55, 124, 54, { w: 600, track: -.045 }) + text('Turn ideas into interfaces,', 1, 176, 27, { cls: 'mut', track: -.01 }) + badge(194, 86) + text('instantly.', 1, 214, 27, { cls: 'mut', track: -.01 }) + shot(252, 412, 328, '102 26 532 424', c));
 }
 
 /* ---------- block-dreamer: six legal moves ending in a 5-line clear ---------- */
 {
-  const W = 846, H = 520, P = 46, S = 42, X0 = 0, Y0 = 110, T = 13, STEP = 1.55, CLEAR = 6 * STEP + .15, tl = timeline(T);
+  const W = 846, H = 490, P = 46, S = 42, X0 = 0, Y0 = 120, T = 13, STEP = 1.55, CLEAR = 6 * STEP + .15, tl = timeline(T);
   const rect = (h, w) => Array.from({ length: h * w }, (_, i) => [Math.floor(i / w), i % w]);
   const moves = [[[[0,0],[1,0],[2,0],[2,1],[2,2]], 2, 0], [rect(2,2), 0, 3], [rect(3,3), 2, 5], [rect(2,2), 2, 1], [rect(3,2), 5, 3], [rect(3,2), 2, 3]];
   let seed = 11; const rnd = () => (seed = seed * 16807 % 2147483647) / 2147483647;
@@ -208,17 +208,18 @@ statement('statement-m', 412, 66, ['I build AI', 'that does', 'things.'], ['It d
   tl.fade('w', CLEAR + .9, T - .7);
   pts.push([CLEAR + 1.1, 384, 452], [T, 384, 452]); tl.path('bc', pts); pressAt(tl, 'bp', press, T);
   body += `<g opacity="0" class="w">${text('5 lines', X0 + 4 * P - 2, Y0 + 4 * P + 13, 48, { w: 600, track: -.03, anchor: 'middle', cls: 'hot' })}</g>`;
-  const stat = (v, l, x, y, cls) => text(v, x, y, 66, { w: 600, track: -.05, cls }) + text(l, x + 2, y + 32, 24, { cls: 'mut', track: -.01 });
+  const stat = (v, l, x, y, cls) => text(v, x, y, 66, { w: 600, track: -.05, cls }) + text(l, x + 2, y + 36, 24, { cls: 'mut', track: -.01 });
   const button = (a, b, w) => `<rect class="hot" x="${a}" y="${b}" width="${w}" height="58" rx="29"/>${text('Play against it', a + w / 2, b + 37, 24, { w: 600, anchor: 'middle', cls: 'on', track: -.01 })}`;
   const label = 'block-dreamer dreams ahead, then beats me. It averages about 3,800 against my best of about 1,000. A 711 KB model, trained on 60 million games. Play against it.';
   const css = c => tl.css.join('').replace(/HOT/g, c.hot).replace(/FLASH/g, c.flash) + '.bd rect{transform-box:fill-box;transform-origin:center}';
   const game = `<g class="bd">${body}</g>${cursor('bc', 384, 452, '', 'bp')}`;
-  svg('block-dreamer', W, H, label, css, text('block-dreamer', 428, 152, 56, { w: 600, track: -.045 }) + text('It dreams ahead, then beats me.', 430, 194, 26, { cls: 'mut', track: -.01 })
-    + stat('3,800', 'its average', 428, 292, 'hot') + stat('1,000', 'my best', 652, 292, 'fg') + text('711 KB, trained on 60M games.', 430, 380, 24, { cls: 'mut', track: -.01 }) + button(428, 416, 216) + game);
-  svg('block-dreamer-m', 412, 800, label, css, text('block-dreamer', 0, 98, 54, { w: 600, track: -.045 }) + text('It dreams ahead, then beats me.', 1, 141, 26, { cls: 'mut', track: -.01 })
-    + stat('3,800', 'its average', 0, 634, 'hot') + stat('1,000', 'my best', 220, 634, 'fg') + button(0, 706, 412) + `<g transform="translate(0 62)">${game}</g>`);
+  svg('block-dreamer', W, H, label, css, text('block-dreamer', 428, 160, 56, { w: 600, track: -.045 }) + text('It dreams ahead, then beats me.', 430, 206, 26, { cls: 'mut', track: -.01 })
+    + stat('3,800', 'its average', 428, 302, 'hot') + stat('1,000', 'my best', 652, 302, 'fg') + text('711 KB, trained on 60M games.', 430, 388, 24, { cls: 'mut', track: -.01 }) + button(428, 426, 216) + game);
+  svg('block-dreamer-m', 412, 860, label, css, text('block-dreamer', 0, 124, 54, { w: 600, track: -.045 }) + text('It dreams ahead, then beats me.', 1, 176, 26, { cls: 'mut', track: -.01 })
+    + stat('3,800', 'its average', 0, 714, 'hot') + stat('1,000', 'my best', 220, 714, 'fg') + button(0, 798, 412) + `<g transform="translate(0 76) scale(1.13)">${game}</g>`);
 }
 
+// Rhythm: every section starts 120 below the last (84 on phones), title to text 52, text to picture 44, nothing below.
 const para = (lines, x, y, size) => lines.map((l, i) => text(l, x, y + i * size * 1.42, size, { cls: 'mut', track: -.01 })).join('');
 const title = (s, x, y, size = 56) => text(s, x, y, size, { w: 600, track: -.045 });
 
@@ -231,81 +232,108 @@ function subzero(name, W, size, top, lines, fs) {
     const x = i * pitch, k = z ? 'on' : 'fg';
     return `<g class="t${i} o">${cell(x, top, size, n(size * .15), z ? 'hot' : 'tile')}${text(ch, x + size * .47, top + size * .71, size * .62, { w: 600, anchor: 'middle', cls: k })}${text(String(pts[i]), x + size * .85, top + size * .88, size * .19, { w: 600, anchor: 'middle', cls: k })}</g>`;
   }).join('');
-  svg(name, W, Math.ceil(top + size + fs * 1.9 + (lines.length - 1) * fs * 1.42 + 14), 'Subzero. ' + lines.join(' '), c => tl.css.join('') + `.o{transform-box:fill-box;transform-origin:center}.tile{fill:${c.tile}}`, tiles + para(lines, 1, top + size + fs * 1.9, fs));
+  svg(name, W, Math.ceil(top + size + fs * 2.1 + (lines.length - 1) * fs * 1.42 + 10), 'Subzero. ' + lines.join(' '), c => tl.css.join('') + `.o{transform-box:fill-box;transform-origin:center}.tile{fill:${c.tile}}`, tiles + para(lines, 1, top + size + fs * 2.1, fs));
 }
-subzero('subzero', 846, 112, 150, ['Taught itself Scrabble. Its best version averages 430 a game.'], 26);
-subzero('subzero-m', 412, 55, 92, ['Taught itself Scrabble. Its best', 'version averages 430 a game.'], 27);
+subzero('subzero', 846, 112, 120, ['Taught itself Scrabble. Its best version averages 430 a game.'], 26);
+subzero('subzero-m', 412, 55, 84, ['Taught itself Scrabble. Its best', 'version averages 430 a game.'], 27);
 
 /* ---------- GemOS: asked in words, done with the mouse ---------- */
 {
-  const T = 10, END = 9.1, tl = timeline(T), icon = i => 482 + i * 54, dock = [icon(2) + 20, 388];
+  const T = 10, END = 9.1, tl = timeline(T), icon = i => 482 + i * 54, dock = [icon(2) + 20, 408];
   tl.pop('q', .3, END); tl.pop('w', 2, END); tl.pop('ok', 6.15, END);
-  tl.path('k', [[0, 790, 300], [.7, 790, 300], [1.6, dock[0], dock[1]], [2.1, dock[0], dock[1]], [2.8, 470, 268], [3.2, 470, 268], [3.8, 560, 300], [5.1, 560, 300], [5.8, 752, 326], [6.3, 752, 326], [7, 790, 260], [END, 790, 260], [T, 790, 300]]);
+  tl.path('k', [[0, 790, 300], [.7, 790, 300], [1.6, dock[0], dock[1]], [2.1, dock[0], dock[1]], [2.8, 470, 278], [3.2, 470, 278], [3.8, 560, 312], [5.1, 560, 312], [5.8, 752, 336], [6.3, 752, 336], [7, 790, 260], [END, 790, 260], [T, 790, 300]]);
   pressAt(tl, 'kp', [1.8, 3, 6], T);
   const msg = 'Home by six. Save me a plate!'; let x = 424, typed = '';
   [...msg].forEach((ch, i) => { const t = 3.3 + i * .058; if (ch !== ' ') { tl.add('y' + i, [[0, 'opacity:0'], [t, 'opacity:0'], [t + .01, 'opacity:1'], [T, 'opacity:1']]); typed += text(ch, x, 268, 23, { cls: 'fg y' + i }); } x += F[400].getAdvanceWidth(ch, 23); });
   if (x > 780) throw Error('message too wide');
   const ask = "Tell mum I'll be home by six", aw = F[600].getAdvanceWidth(ask, 21) + 36;
-  const scene = `<rect class="surf" x="330.500" y="90.500" width="515" height="339" rx="14"/><rect class="ln" x="330.500" y="90.500" width="515" height="339" rx="14"/>`
+  const scene = `<rect class="surf" x="330.500" y="90.500" width="515" height="369" rx="14"/><rect class="ln" x="330.500" y="90.500" width="515" height="369" rx="14"/>`
     + `<g class="q o"><rect class="hot" x="${n(826 - aw)}" y="108" width="${n(aw)}" height="44" rx="22"/>${text(ask, 844 - aw, 137, 21, { w: 600, cls: 'on' })}</g>`
-    + `<rect class="scr" x="468" y="360" width="284" height="58" rx="18"/><rect class="ln" x="468" y="360" width="284" height="58" rx="18"/>` + [0, 1, 2, 3, 4].map(i => cell(icon(i) , 369, 40, 11, i === 2 ? 'hot' : 'bars')).join('')
-    + `<path class="on" d="M${icon(2) + 10} 380h20a3 3 0 0 1 3 3v10a3 3 0 0 1-3 3h-12l-6 5v-5h-2a3 3 0 0 1-3-3v-10a3 3 0 0 1 3-3z"/>`
-    + `<g class="w" style="transform-origin:${dock[0]}px ${dock[1]}px"><rect class="scr" x="400" y="170" width="400" height="176" rx="14"/><rect class="ln" x="400" y="170" width="400" height="176" rx="14" stroke-width="1.500"/><circle class="bars" cx="420" cy="190" r="5"/><circle class="bars" cx="437" cy="190" r="5"/>${text('To: Mum', 424, 230, 20, { w: 600 })}<path class="ln" d="M424 243H776"/>${typed}<rect class="hot" x="700" y="296" width="82" height="36" rx="18"/>${text('Send', 741, 321, 19, { w: 600, anchor: 'middle', cls: 'on' })}</g>`
-    + `<g class="ok o"><rect class="hot" x="700" y="296" width="82" height="36" rx="18"/>${text('Sent', 741, 321, 19, { w: 600, anchor: 'middle', cls: 'on' })}<rect class="lh" x="695" y="291" width="92" height="46" rx="23" stroke-width="2"/></g>` + cursor('k', 790, 260, '', 'kp');
+    + `<rect class="scr" x="468" y="380" width="284" height="58" rx="18"/><rect class="ln" x="468" y="380" width="284" height="58" rx="18"/>` + [0, 1, 2, 3, 4].map(i => cell(icon(i), 389, 40, 11, i === 2 ? 'hot' : 'bars')).join('')
+    + `<path class="on" d="M${icon(2) + 10} 400h20a3 3 0 0 1 3 3v10a3 3 0 0 1-3 3h-12l-6 5v-5h-2a3 3 0 0 1-3-3v-10a3 3 0 0 1 3-3z"/>`
+    + `<g transform="translate(0 10)"><g class="w" style="transform-origin:${dock[0]}px ${dock[1]}px"><rect class="scr" x="400" y="170" width="400" height="176" rx="14"/><rect class="ln" x="400" y="170" width="400" height="176" rx="14" stroke-width="1.500"/><circle class="bars" cx="420" cy="190" r="5"/><circle class="bars" cx="437" cy="190" r="5"/>${text('To: Mum', 424, 230, 20, { w: 600 })}<path class="ln" d="M424 243H776"/>${typed}<rect class="hot" x="700" y="296" width="82" height="36" rx="18"/>${text('Send', 741, 321, 19, { w: 600, anchor: 'middle', cls: 'on' })}</g>`
+    + `</g><g transform="translate(0 10)"><g class="ok o"><rect class="hot" x="700" y="296" width="82" height="36" rx="18"/>${text('Sent', 741, 321, 19, { w: 600, anchor: 'middle', cls: 'on' })}<rect class="lh" x="695" y="291" width="92" height="46" rx="23" stroke-width="2"/></g></g>` + cursor('k', 790, 260, '', 'kp');
   const label = 'GemOS. Tell it what you want. It takes the mouse and does it.', css = tl.css.join('') + '.o{transform-box:fill-box;transform-origin:center}';
-  svg('gemos', 846, 446, label, css, title('GemOS', 0, 232) + para(['Tell it what you want.', 'It takes the mouse', 'and does it.'], 1, 276, 26) + scene);
-  svg('gemos-m', 412, 462, label, css, title('GemOS', 0, 86, 54) + para(['Tell it what you want. It takes', 'the mouse and does it.'], 1, 129, 27) + `<svg y="186" width="412" height="272" viewBox="330 90 516 340">${scene}</svg>`);
+  svg('gemos', 846, 492, label, css, title('GemOS', 0, 266) + para(['Tell it what you want.', 'It takes the mouse', 'and does it.'], 1, 318, 26) + `<g transform="translate(0 30)">${scene}</g>`);
+  svg('gemos-m', 412, 554, label, css, title('GemOS', 0, 124, 54) + para(['Tell it what you want. It takes', 'the mouse and does it.'], 1, 176, 27) + `<svg y="252" width="412" height="297" viewBox="330 90 516 371">${scene}</svg>`);
 }
 
-/* ---------- AutoClip: a sentence becomes frames ---------- */
-function autoclip(name, W, count, fh, head, top, fs) {
-  const T = 11, END = 10.1, P0 = 4.6, P1 = 9.6, tl = timeline(T), gap = 10, fw = (W - gap * (count - 1)) / count, fy = top + 74, wy = fy + fh + 36;
-  const say = 'A paper boat sails into the night'; let x = 20, typed = '';
-  [...say].forEach((ch, i) => { const t = .3 + i * .055; if (ch !== ' ') { tl.add('y' + i, [[0, 'opacity:0'], [t, 'opacity:0'], [t + .01, 'opacity:1'], [END, 'opacity:1'], [END + .2, 'opacity:0'], [T, 'opacity:0']]); typed += text(ch, x, top + 37, fs, { cls: 'fg y' + i }); } x += F[400].getAdvanceWidth(ch, fs); });
-  if (x > W - 16) throw Error('script too wide');
-  const looks = [['#a5dbff', '#3aa3f3'], ['#78c5fc', '#1f8ae2'], ['#4b9fe9', '#156cc1'], ['#2b68b8', '#104c93'], ['#12305f', '#0a2148']];
-  let defs = '', frames = '';
-  for (let i = 0; i < count; i++) {
-    const p = i / (count - 1), [sky, sea] = looks[Math.round(p * 4)], fx = i * (fw + gap), h = fy + fh * .66, bx = fx + fw * (.24 + p * .5), night = p > .85;
-    defs += `<clipPath id="f${i}"><rect x="${n(fx)}" y="${fy}" width="${n(fw)}" height="${fh}" rx="10"/></clipPath>`;
-    tl.pop('p' + i, 2.5 + i * .3, END);
-    frames += `<rect class="cell" x="${n(fx)}" y="${fy}" width="${n(fw)}" height="${fh}" rx="10"/><g class="p${i} o"><g clip-path="url(#f${i})"><rect x="${n(fx)}" y="${fy}" width="${n(fw)}" height="${fh}" fill="${sky}"/>`
-      + (night ? `<circle cx="${n(fx + fw * .3)}" cy="${n(fy + fh * .28)}" r="11" fill="#fff"/><circle cx="${n(fx + fw * .3 + 6)}" cy="${n(fy + fh * .28 - 4)}" r="10" fill="${sky}"/>${[[.55, .16], [.78, .3], [.9, .12], [.12, .45]].map(([a, b]) => `<circle cx="${n(fx + fw * a)}" cy="${n(fy + fh * b)}" r="1.600" fill="#fff"/>`).join('')}` : `<circle cx="${n(fx + fw * (p > .4 ? .22 : .74))}" cy="${n(fy + fh * (.22 + p * .5))}" r="13" fill="#fff" opacity="${n(1 - p * .25)}"/>`)
-      + `<rect x="${n(fx)}" y="${n(h)}" width="${n(fw)}" height="${fh}" fill="${sea}"/><g class="bob" style="animation-delay:-${n(i * .7)}s"><path d="M${n(bx - 24)} ${n(h - 5)}h48l-11 15h-26z" fill="#fff"/><path d="M${n(bx)} ${n(h - 31)}l15 24h-30z" fill="#fff" opacity=".82"/></g></g></g>`;
-  }
-  tl.add('ph', [[0, 'transform:none;opacity:0'], [P0 - .2, 'transform:none;opacity:0'], [P0, 'transform:none;opacity:1'], [P1, `transform:translateX(${W - 4}px);opacity:1`], [P1 + .3, `transform:translateX(${W - 4}px);opacity:0`], [T, 'transform:none;opacity:0']]);
-  // the voiceover fills in behind the playhead
-  tl.add('vo', [[0, 'transform:scaleX(0)'], [P0, 'transform:scaleX(0)'], [P1, 'transform:none'], [END, 'transform:none'], [END + .01, 'transform:scaleX(0)'], [T, 'transform:scaleX(0)']]);
-  let bars = ''; for (let k = 0; k * 8 < W - 3; k++) { const h = n(6 + 32 * Math.abs(Math.sin(k * .55) * Math.cos(k * .17))); bars += `<rect x="${k * 8}" y="${n(wy - h / 2)}" width="4" height="${h}" rx="2"/>`; }
-  svg(name, W, wy + 34, 'AutoClip. One line of text in, a finished video out. Voiceover included.', tl.css.join('') + '.o{transform-box:fill-box;transform-origin:center}.vo{transform-origin:0 0}.bob{animation:bob 3s ease-in-out infinite}@keyframes bob{50%{transform:translateY(4px)}}',
-    c => `<defs>${defs}<clipPath id="vc"><rect class="vo" y="${wy - 24}" width="${W}" height="48"/></clipPath></defs>${head}<rect class="surf" x=".5" y="${top}.500" width="${W - 1}" height="56" rx="14"/><rect class="ln" x=".5" y="${top}.500" width="${W - 1}" height="56" rx="14"/>${typed}${frames}<g fill="${c.bars}">${bars}</g><g class="hot" clip-path="url(#vc)">${bars}</g><rect class="fg ph" x="0" y="${fy - 8}" width="4" height="${fh + 66}" rx="2" opacity="0"/>`);
+/* ---------- AutoClip: type a sentence, watch it ---------- */
+function autoclip(name, W, vh, head, say, sy, size) {
+  const T = 14, END = 12.6, A = 2.9, Z = 12.2, tl = timeline(T), vy = sy + (say.length - 1) * size * 1.25 + 50, k = Math.min(1, W / 700), sea = vy + vh * .64;
+  // the sentence, typed
+  let typed = '', t = .3; const caret = [[0, 'transform:translate(0px,0px)']]; let ex = 0, ey = 0;
+  say.forEach((line, l) => { let x = 0; for (const ch of line) { t += .055; const y = l * size * 1.25; if (ch !== ' ') { const id = 'y' + l + '_' + Math.round(x); tl.add(id, [[0, 'opacity:0'], [t, 'opacity:0'], [t + .01, 'opacity:1'], [END + .4, 'opacity:1'], [END + .6, 'opacity:0'], [T, 'opacity:0']]); typed += text(ch, x, sy + y, size, { w: 600, cls: 'fg ' + id }); }
+    caret.push([t, `transform:translate(${n(ex)}px,${n(ey)}px)`]); x += F[600].getAdvanceWidth(ch, size); ex = x; ey = y; caret.push([t + .01, `transform:translate(${n(ex)}px,${n(ey)}px)`]); } if (x > W - 12) throw Error('sentence too wide'); });
+  caret.push([END + .55, `transform:translate(${n(ex)}px,${n(ey)}px)`], [END + .6, 'transform:translate(0px,0px)'], [T, 'transform:translate(0px,0px)']); tl.add('ct', caret);
+  // the film: one shot, afternoon into night
+  const show = (nm, a, b, o = 1) => tl.add(nm, [[0, 'opacity:0'], [a, 'opacity:0'], [b, `opacity:${o}`], [END + .3, `opacity:${o}`], [END + .7, 'opacity:0'], [T, 'opacity:0']]);
+  tl.add('film', [[0, 'opacity:0;transform:scale(.97)'], [A - .3, 'opacity:0;transform:scale(.97);animation-timing-function:cubic-bezier(.2,.8,.2,1)'], [A + .4, 'opacity:1;transform:none'], [END, 'opacity:1;transform:none'], [END + .6, 'opacity:0;transform:none'], [T, 'opacity:0;transform:scale(.97)']]);
+  show('dusk', 4.6, 7.4); show('night', 7.2, 10.2); show('dim', 6.4, 10.2, .42); show('stars', 8.6, 10.6);
+  tl.add('sun', [[0, 'transform:none'], [A, 'transform:none'], [8.6, `transform:translateY(${n(vh * .56)}px)`], [T, `transform:translateY(${n(vh * .56)}px)`]]);
+  tl.add('moon', [[0, `transform:translateY(${n(vh * .3)}px);opacity:0`], [7.8, `transform:translateY(${n(vh * .3)}px);opacity:0;animation-timing-function:cubic-bezier(.2,.7,.3,1)`], [10.8, 'transform:none;opacity:1'], [T, 'transform:none;opacity:1']]);
+  const b0 = W * .14, b1 = W * .62;
+  tl.add('sail', [[0, `transform:translateX(${n(b0)}px)`], [A, `transform:translateX(${n(b0)}px)`], [Z, `transform:translateX(${n(b1)}px)`], [T, `transform:translateX(${n(b1)}px)`]]);
+  tl.add('bar', [[0, 'transform:scaleX(0)'], [A, 'transform:scaleX(0)'], [Z, 'transform:none'], [T, 'transform:none']]);
+  const wave = (y, amp, len, fill, dur, o = 1) => { let d = `M${-len} ${n(y)}`; for (let x = -len; x < W + len; x += len) d += `q${len / 4} ${-amp} ${len / 2} 0t${len / 2} 0`; return `<path style="animation:sw${len} ${dur}s linear infinite" fill="${fill}" opacity="${o}" d="${d}V${vy + vh + 20}H${-len}z"/>`; };
+  const L = [n(260 * k), n(340 * k), n(420 * k)].map(v => Math.round(v / 4) * 4);
+  let q = 9; const rnd = () => (q = q * 16807 % 2147483647) / 2147483647;
+  const stars = Array.from({ length: Math.round(W / 22) }, () => `<circle cx="${n(rnd() * W)}" cy="${n(vy + 14 + rnd() * vh * .46)}" r="${n(1 + rnd() * 1.300)}" opacity="${n(.45 + rnd() * .55)}"/>`).join('');
+  const sc = n(1.25 * Math.max(k, .72)), pad = 22, by = vy + vh - 24;
+  svg(name, W, Math.ceil(vy + vh + 4), 'AutoClip. One line of text in, a finished video out. Voiceover included.', tl.css.join('') + L.map(l => `@keyframes sw${l}{to{transform:translateX(${l}px)}}`).join('') + `@keyframes bl{50%{opacity:0}}.bl{animation:bl 1s steps(1) infinite}@keyframes rock{0%,100%{transform:translateY(-3px) rotate(-3deg)}50%{transform:translateY(5px) rotate(3deg)}}.rock{animation:rock 4.200s ease-in-out infinite}.film{transform-origin:${W / 2}px ${n(vy + vh / 2)}px}.bar{transform-origin:${pad}px 0}`,
+    `<defs><clipPath id="v"><rect y="${n(vy)}" width="${W}" height="${vh}" rx="18"/></clipPath>${[['d1', '#5db8fa', '#d3edff'], ['d2', '#2a74c9', '#9fd3fb'], ['d3', '#06122e', '#1c4f94']].map(([id, a, b]) => `<linearGradient id="${id}" x2="0" y2="1"><stop stop-color="${a}"/><stop offset=".68" stop-color="${b}"/></linearGradient>`).join('')}</defs>`
+    + head + typed + `<g class="ct" style="transform:translate(${n(ex)}px,${n(ey)}px)"><rect class="hot bl" x="5" y="${n(sy - size * .82)}" width="3.500" height="${n(size * 1.06)}" rx="1.700"/></g>`
+    + `<rect class="surf" y="${n(vy)}" width="${W}" height="${vh}" rx="18"/><g class="film"><g clip-path="url(#v)">` + ['d1', 'd2', 'd3'].map((g, i) => `<rect${i ? ` class="${['', 'dusk', 'night'][i]}"${i === 2 ? ' opacity="0"' : ''}` : ''} y="${n(vy)}" width="${W}" height="${vh}" fill="url(#${g})"/>`).join('')
+    + `<g class="sun"><circle cx="${n(W * .78)}" cy="${n(vy + vh * .24)}" r="${n(62 * k)}" fill="#fff" opacity=".25"/><circle cx="${n(W * .78)}" cy="${n(vy + vh * .24)}" r="${n(40 * k)}" fill="#fff"/></g>`
+    + wave(sea, 12 * k, L[2], '#4fb0f7', 11) + wave(sea + 22 * k, 13 * k, L[0], '#2f98ee', 8)
+    + `<g class="sail" style="transform:translateX(${n(W * .42)}px)"><g transform="translate(0 ${n(sea + 14 * k)}) scale(${sc})"><g class="rock"><path d="M0-62L38-4H-38z" fill="#fff"/><path d="M0-62L38-4H0z" fill="#d5ebfc"/><path d="M-82-20L-38-4H38L82-20 50 32H-50z" fill="#fff"/><path d="M38-4L82-20 50 32H0z" fill="#e3f2fe"/><path d="M-38-4H38L0 32z" fill="#c3e1f8"/></g></g></g>`
+    + wave(sea + 50 * k, 15 * k, L[1], '#1680da', 6.5) + wave(sea + 92 * k, 14 * k, L[2], '#0e66b8', 9) + `<rect class="dim" y="${n(vy)}" width="${W}" height="${vh}" fill="#0a3488" opacity="0"/><g class="stars" fill="#fff" opacity="0">${stars}</g>`
+    + `<g class="moon" opacity="0"><path transform="translate(${n(W * .3)} ${n(vy + vh * .22)}) scale(${n(k * 1.1)})" d="M12-30A32 32 0 1 0 30 14 26 26 0 0 1 12-30z" fill="#fff"/></g>`
+    + `<rect x="${pad}" y="${n(by)}" width="${W - pad * 2}" height="5" rx="2.500" fill="#fff" opacity=".35"/><rect class="bar" x="${pad}" y="${n(by)}" width="${W - pad * 2}" height="5" rx="2.500" fill="#fff"/></g></g>`);
 }
-autoclip('autoclip', 846, 5, 112, title('AutoClip', 0, 136) + para(['One line of text in, a finished video out. Voiceover included.'], 1, 180, 26), 212, 25);
-autoclip('autoclip-m', 412, 3, 104, title('AutoClip', 0, 86, 54) + para(['One line of text in, a finished', 'video out. Voiceover included.'], 1, 129, 27), 194, 23);
+autoclip('autoclip', 846, 430, title('AutoClip', 0, 160) + para(['One line of text in, a finished video out. Voiceover included.'], 1, 212, 26), ['A paper boat sails into the night'], 330, 46);
+autoclip('autoclip-m', 412, 300, title('AutoClip', 0, 124, 54) + para(['One line of text in, a finished', 'video out. Voiceover included.'], 1, 176, 27), ['A paper boat sails', 'into the night'], 302, 38);
 
 /* ---------- Davis: it won, but it missed Ra8, checkmate ---------- */
 {
   const T = 9, P = 46, tl = timeline(T), at = (file, rank) => ['abcdefgh'.indexOf(file) * P, (8 - rank) * P], E = ';animation-timing-function:cubic-bezier(.45,0,.2,1)';
-  const shape = { p: '<circle cx="23" cy="15.500" r="6.500"/><path d="M13 38h20c0-8-5.500-9-5.500-16h-9c0 7-5.500 8-5.500 16z"/>', r: '<path d="M11 38h24v-5h-4V20h4V9h-5.500v4.500h-4V9h-5v4.500h-4V9H11v11h4v13h-4z"/>', k: '<path d="M21 5h4v4h4v4h-4v5h-4v-5h-4V9h4z"/><path d="M12 39h22v-6c6-5 5-14-2-15-4-.500-7 1.500-9 4-2-2.500-5-4.500-9-4-7 1-8 10-2 15z"/>' };
+  const shape = { n: '<path d="M12 38h23c1-13-2-24-14-28l-3-4-2.500 5C11 14 9 19 7.500 24l4 4 6-3.500C18 28 12 31 12 38z"/>', p: '<circle cx="23" cy="15.500" r="6.500"/><path d="M13 38h20c0-8-5.500-9-5.500-16h-9c0 7-5.500 8-5.500 16z"/>', r: '<path d="M11 38h24v-5h-4V20h4V9h-5.500v4.500h-4V9h-5v4.500h-4V9H11v11h4v13h-4z"/>', k: '<path d="M21 5h4v4h4v4h-4v5h-4v-5h-4V9h4z"/><path d="M12 39h22v-6c6-5 5-14-2-15-4-.500-7 1.500-9 4-2-2.500-5-4.500-9-4-7 1-8 10-2 15z"/>' };
   const put = (k, side, sq, cls = '') => { const [x, y] = at(sq[0], +sq[1]); return `<g transform="translate(${x} ${y})"><g class="${side} ${cls}">${shape[k]}</g></g>`; };
+  // even material: king, rook, knight and five pawns each (6k1/5ppp/2p5/1p1n4/2r5/2P2N2/1P3PPP/R5K1 w)
   // played: Kf1. Rewound. Learned: Ra8#
   tl.add('kg', [[0, 'transform:none'], [1, 'transform:none' + E], [1.6, `transform:translateX(-${P}px)`], [3.2, `transform:translateX(-${P}px)` + E], [3.8, 'transform:none'], [T, 'transform:none']]);
   tl.add('rk', [[0, 'transform:none'], [4.9, 'transform:none' + E], [5.7, `transform:translateY(-${7 * P}px)`], [8.2, `transform:translateY(-${7 * P}px)` + E], [8.8, 'transform:none'], [T, 'transform:none']]);
   tl.fade('ap', 1.5, 4.4); tl.add('al', [[0, 'opacity:0;stroke-dashoffset:300'], [4, 'opacity:0;stroke-dashoffset:300'], [4.05, 'opacity:1;stroke-dashoffset:300'], [4.7, 'opacity:1;stroke-dashoffset:0'], [8.1, 'opacity:1;stroke-dashoffset:0'], [8.4, 'opacity:0;stroke-dashoffset:0'], [T, 'opacity:0;stroke-dashoffset:300']]);
   tl.fade('mt', 5.7, 8);
-  tl.add('lp', [[0, 'opacity:.35'], [1.4, 'opacity:.35'], [1.6, 'opacity:1'], [3.8, 'opacity:1'], [4, 'opacity:.35'], [T, 'opacity:.35']]);
-  tl.add('ll', [[0, 'opacity:.35'], [4, 'opacity:.35'], [4.3, 'opacity:1'], [8.2, 'opacity:1'], [8.5, 'opacity:.35'], [T, 'opacity:.35']]);
+  tl.add('lp', [[0, 'opacity:.6'], [1.4, 'opacity:.6'], [1.6, 'opacity:1'], [3.8, 'opacity:1'], [4, 'opacity:.6'], [T, 'opacity:.6']]);
+  tl.add('ll', [[0, 'opacity:.6'], [4, 'opacity:.6'], [4.3, 'opacity:1'], [8.2, 'opacity:1'], [8.5, 'opacity:.6'], [T, 'opacity:.6']]);
   let sq = ''; for (let r = 0; r < 8; r++) for (let c = 0; c < 8; c++) if ((r + c) % 2) sq += `M${c * P} ${r * P}h${P}v${P}h-${P}z`;
   const [kx, ky] = at('g', 8), [ax, ay] = at('a', 1), [gx, gy] = at('g', 1);
   const board = `<rect class="lt" width="368" height="368" rx="14"/><g clip-path="url(#bc)"><path class="dk" d="${sq}"/><rect class="hot mt" x="${kx}" y="${ky}" width="${P}" height="${P}"/></g>`
-    + put('k', 'pb', 'g8') + ['f7', 'g7', 'h7'].map(q => put('p', 'pb', q)).join('') + ['f2', 'g2', 'h2'].map(q => put('p', 'pw', q)).join('')
+    + put('k', 'pb', 'g8') + ['b5', 'c6', 'f7', 'g7', 'h7'].map(q => put('p', 'pb', q)).join('') + put('r', 'pb', 'c4') + put('n', 'pb', 'd5') + put('n', 'pw', 'f3') + ['b2', 'c3', 'f2', 'g2', 'h2'].map(q => put('p', 'pw', q)).join('')
     + `<path class="lh al" d="M${ax + 23} ${ay + 10}V56" stroke-width="7" stroke-linecap="round" stroke-dasharray="300"/><path class="hot al" d="M${ax + 23} 40l14 20h-28z"/>`
     + put('k', 'pw', 'g1', 'kg') + put('r', 'pw', 'a1', 'rk') + `<g class="ap" opacity="0"><rect class="lm" x="${gx + 2}" y="${gy + 2}" width="${P - 4}" height="${P - 4}" rx="6" stroke-width="3" stroke-dasharray="6 5"/></g>`;
-  const key = (x, y) => `<g class="lp"><rect class="mut" x="${x}" y="${y - 16}" width="18" height="18" rx="5"/>${text('What it played', x + 32, y, 24, { w: 500 })}</g><g class="ll"><rect class="hot" x="${x}" y="${y + 24}" width="18" height="18" rx="5"/>${text('What it learned: checkmate', x + 32, y + 40, 24, { w: 500 })}</g>`;
+  const key = (x, y) => `<g class="lp"><rect class="mut" x="${x}" y="${y - 16}" width="18" height="18" rx="5"/>${text('What it played', x + 32, y, 24, { w: 500 })}</g><g class="ll"><rect class="hot" x="${x}" y="${y + 30}" width="18" height="18" rx="5"/>${text('What it learned: checkmate', x + 32, y + 46, 24, { w: 500 })}</g>`;
   const label = 'Davis. Chess AI that hunts for its mistakes, even when it wins. Here it moved the king and missed rook to a8, checkmate.', defs = '<defs><clipPath id="bc"><rect width="368" height="368" rx="14"/></clipPath></defs>';
   const css = c => tl.css.join('') + `.lt{fill:${c.lt}}.dk{fill:${c.dk}}.pw{fill:#fff;stroke:#0b1a29;stroke-width:2;stroke-linejoin:round}.pb{fill:#0b1a29;stroke:${c.pbl};stroke-width:2;stroke-linejoin:round}`;
-  svg('davis', 846, 484, label, css, defs + `<g transform="translate(0 100)">${board}</g>` + title('Davis', 428, 196) + para(['Chess AI that hunts for its', 'mistakes, even when it wins.'], 430, 240, 26) + key(430, 340));
-  svg('davis-m', 412, 716, label, css, defs + title('Davis', 0, 86, 54) + para(['Chess AI that hunts for its', 'mistakes, even when it wins.'], 1, 129, 27) + `<g transform="translate(0 194) scale(1.119)">${board}</g>` + key(1, 650));
+  svg('davis', 846, 492, label, css, defs + `<g transform="translate(0 120)">${board}</g>` + title('Davis', 428, 234) + para(['Chess AI that hunts for its', 'mistakes, even when it wins.'], 430, 286, 26) + key(430, 384));
+  svg('davis-m', 412, 772, label, css, defs + title('Davis', 0, 124, 54) + para(['Chess AI that hunts for its', 'mistakes, even when it wins.'], 1, 176, 27) + `<g transform="translate(0 252) scale(1.119)">${board}</g>` + key(1, 714));
 }
+
+/* ---------- contact: each link is its own picture, so each can be clicked ---------- */
+svg('hello', 846, 262, 'Say hello.', '', text('Say hello.', 0, 206, 112, { w: 600, track: -.05 }));
+svg('hello-m', 412, 158, 'Say hello.', '', text('Say hello.', 0, 132, 72, { w: 600, track: -.05 }));
+function contact(name, kind, value, last) {
+  const css = '.go{animation:go 2.600s cubic-bezier(.45,0,.2,1) infinite}@keyframes go{0%,55%,100%{transform:none}75%{transform:translate(5px,-5px)}}';
+  const arrow = (x, y) => `<g class="go"><path class="ah" d="M${x} ${y}l22-22m-18 0h18v18" fill="none" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></g>`;
+  // the brands' own marks
+  const logo = kind === 'Email'
+    ? (x, y, w) => `<svg x="${x}" y="${y}" width="${w}" height="${n(w * .75)}" viewBox="52 42 88 66"><path fill="#4285f4" d="M58 108h14V74L52 59v43c0 3.320 2.690 6 6 6"/><path fill="#34a853" d="M120 108h14c3.320 0 6-2.690 6-6V59l-20 15"/><path fill="#fbbc04" d="M120 48v26l20-15v-8c0-7.420-8.470-11.650-14.400-7.200"/><path fill="#ea4335" d="M72 74V48l24 18 24-18v26L96 92"/><path fill="#c5221f" d="M52 51v8l20 15V48l-5.600-4.200c-5.940-4.450-14.400-.220-14.400 7.200"/></svg>`
+    : (x, y, w) => `<svg x="${n(x + w * .06)}" y="${n(y - w * .06)}" width="${n(w * .88)}" height="${n(w * .88)}" viewBox="0 0 24 24"><path class="fg" d="M18.244 2.250h3.308l-7.227 8.260 8.502 11.240H16.170l-5.214-6.817L4.990 21.750H1.680l7.730-8.835L1.254 2.250H8.080l4.713 6.231zm-1.161 17.520h1.833L7.084 4.126H5.117z"/></svg>`;
+  const end = (w, h) => `<path class="ln" d="M0 .5H${w}${last ? `M0 ${h - .5}H${w}` : ''}"/>`;
+  svg(name, 846, 116, kind + ': ' + value, c => css + `.ah{stroke:${c.hot}}`, end(846, 116) + logo(0, 40, 48) + text(value, 80, 73, 44, { w: 600, track: -.035 }) + arrow(816, 68));
+  svg(name + '-m', 412, 104, kind + ': ' + value, c => css + `.ah{stroke:${c.hot}}`, end(412, 104) + logo(0, 38, 38) + text(value, 56, 63, 30, { w: 600, track: -.035 }) + arrow(384, 63));
+}
+contact('email', 'Email', 'spezon9@gmail.com'); contact('x', 'X', '@avurnaai', true);
 
 for (const f of fs.readdirSync(OUT)) console.log(f, (fs.statSync(path.join(OUT, f)).size / 1024).toFixed(1) + ' KB');
